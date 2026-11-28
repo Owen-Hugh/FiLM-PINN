@@ -1,0 +1,17 @@
+{
+  "seed": 20260611,
+  "hidden_dim": 64,
+  "num_layers": 5,
+  "dtype": "float64",
+  "physics": {"xmin": -0.5, "xmax": 0.5, "ymin": -0.5, "ymax": 0.5, "E": 1.0, "nu": 0.3, "traction": 0.003, "plane": "strain"},
+  "true_theta": [0.05, 0.1, 0.35, 0.15, -30.0],
+  "default_theta": [0.0, 0.0, 0.25, 0.25, 0.0],
+  "theta_low": [-0.2, -0.2, 0.18, 0.06, -75.0],
+  "theta_high": [0.2, 0.2, 0.42, 0.25, 75.0],
+  "clearance": 0.03,
+  "dataset": {"train": 400, "validation": 40, "test": 10, "radial": 32, "per_side": 64, "data_interior": 800, "data_near_hole": 320, "data_outer_per_side": 40},
+  "reference": {"radial": 128, "per_side": 256},
+  "surrogate": {"steps": 10000, "batch_geometries": 2, "lr": 0.001, "pde_points": 512, "edge_points": 64, "hole_points": 128},
+  "initializer": {"restarts": 8, "steps": 1000, "lr": 0.01, "admissibility_weight": 100.0},
+  "refinement": {"pretrain_steps": 3000, "adam_steps": 15000, "lbfgs_steps": 10000, "lr_field": 0.001, "lr_geometry": 0.0002, "pde_points": 2048, "edge_points": 80, "hole_points": 256}
+}

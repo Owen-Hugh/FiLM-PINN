@@ -1,0 +1,12 @@
+{
+  "pretrain": 2000,
+  "adam": 0,
+  "lbfgs": 30000,
+  "block_steps": 2000,
+  "quadrature_order": 20,
+  "weak_weight": 10.0,
+  "consistency_weight": 1.0,
+  "lbfgs_lr": 1.0,
+  "tolerance_grad": 0.000000000001,
+  "tolerance_change": 0.00000000000001
+}

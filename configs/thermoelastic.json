@@ -1,0 +1,28 @@
+{
+  "seed": 33,
+  "hidden_dim": 64,
+  "num_layers": 5,
+  "dtype": "float64",
+  "pde_points_per_layer": 512,
+  "interface_points": 256,
+  "adam_steps": 10000,
+  "adam_lr": 0.001,
+  "lbfgs_steps": 3000,
+  "lbfgs_lr": 1.0,
+  "log_every": 100,
+  "early_stopping": {"window": 500, "patience": 4, "min_steps": 1000, "adam_rtol": 0.00001, "lbfgs_rtol": 0.0000001},
+  "reference": {"nx": 800, "nt": 2000, "eval_nx": 200, "eval_nt": 200},
+  "physics": {
+    "L": 1.0,
+    "interface": 0.5,
+    "t_final": 1.0,
+    "E": [1.0, 5.0],
+    "alpha": [0.01, 0.006],
+    "conductivity": [1.0, 0.3],
+    "capacity": [1.0, 1.0],
+    "left_temperature_rate": 5.0,
+    "right_temperature": 0.0,
+    "left_displacement": 0.0,
+    "right_displacement": 0.0
+  }
+}

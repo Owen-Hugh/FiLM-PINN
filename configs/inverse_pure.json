@@ -1,0 +1,23 @@
+{
+  "seed": 20260530,
+  "hidden_dim": 64,
+  "num_layers": 5,
+  "load_scale": 100.0,
+  "n_pde": 3200,
+  "n_outer": 160,
+  "n_hole": 160,
+  "fem_nx": 100,
+  "fem_ny": 100,
+  "record_every": 1000,
+  "validation_every": 5000,
+  "validation_points": 6400,
+  "lr_net": 0.001,
+  "lr_theta": 0.0001,
+  "lbfgs_lr": 0.2,
+  "default": {"pretrain": 50000, "adam": 200000, "lbfgs": 5000},
+  "film": {"pretrain": 50000, "adam": 0, "lbfgs": 5000},
+  "boundary_tolerance": 0.002,
+  "physics_tolerance": 0.001,
+  "film_early_stopping": {"pretrain_boundary": 0.01, "pretrain_physics": 0.001, "patience": 3},
+  "surrogate_tag": "weighted"
+}

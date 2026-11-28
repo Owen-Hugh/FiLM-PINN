@@ -1,0 +1,14 @@
+{
+  "pretrain": 50000,
+  "adam": 0,
+  "lbfgs": 40000,
+  "pretrain_optimizer": "adam",
+  "pretrain_data_weight": 1.0,
+  "block_steps": 10000,
+  "quadrature_order": 4,
+  "weak_weight": 0.0,
+  "consistency_weight": 0.0,
+  "lbfgs_lr": 1.0,
+  "tolerance_grad": 0.000000000001,
+  "tolerance_change": 0.00000000000001
+}

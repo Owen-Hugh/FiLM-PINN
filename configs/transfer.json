@@ -1,0 +1,19 @@
+{
+  "seed": 33,
+  "hidden_dim": 64,
+  "num_layers": 5,
+  "dtype": "float64",
+  "cache_closure": true,
+  "pde_points": 2048,
+  "edge_points": 256,
+  "adam_steps": 3000,
+  "adam_lr": 0.001,
+  "lbfgs_steps": 2500,
+  "lbfgs_lr": 1.0,
+  "source_adam_steps": 6000,
+  "source_lbfgs_steps": 3000,
+  "log_every": 100,
+  "early_stopping": {"window": 500, "patience": 4, "min_steps": 1000, "adam_rtol": 0.00001, "lbfgs_rtol": 0.0000001},
+  "reference": {"nx": 240, "ny": 120, "eval_nx": 199, "eval_ny": 99},
+  "physics": {"L": 2.0, "H": 1.0, "E": 100.0, "nu": 0.3, "T0": 1.0, "U0": 0.02, "plane": "stress", "patch_low": 0.55, "patch_high": 0.85}
+}
