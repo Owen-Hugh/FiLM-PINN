@@ -28,13 +28,14 @@ Section 3 also describes an energy-based alternative for elastic problems. The a
 
 A FiLM generator maps a physical condition vector to layer-wise scaling and shifting parameters:
 
-$$
-\left\{\boldsymbol{\gamma}^{(l)},\boldsymbol{\beta}^{(l)}\right\}_{l=1}^{L}
-= \mathcal{M}_{\boldsymbol{\eta}}(\boldsymbol{c}),
-\qquad
+```math
+\begin{aligned}
+\left\lbrace\boldsymbol{\gamma}^{(l)},\boldsymbol{\beta}^{(l)}\right\rbrace_{l=1}^{L}
+&= \mathcal{M}_{\boldsymbol{\eta}}(\boldsymbol{c}), \\
 \widetilde{\boldsymbol{h}}^{(l)}
-= \boldsymbol{\gamma}^{(l)} \odot \boldsymbol{h}^{(l)} + \boldsymbol{\beta}^{(l)}.
-$$
+&= \boldsymbol{\gamma}^{(l)} \odot \boldsymbol{h}^{(l)} + \boldsymbol{\beta}^{(l)}.
+\end{aligned}
+```
 
 Here, the condition vector contains material or geometric parameters and, where needed, field indicators. Rather than only concatenating conditions with coordinates, FiLM modulates intermediate features of a shared backbone. The backbone supplies a common field representation, while the scaling and shifting parameters adapt it to the specified conditions. The symbol $\odot$ denotes element-wise multiplication.
 
