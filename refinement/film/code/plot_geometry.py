@@ -19,8 +19,8 @@ import torch
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FINAL_ROOT = PROJECT_ROOT / "Case4_Defect_Final"
-MIXED_SCRIPT = FINAL_ROOT / "code" / "train_mixed_hybrid_film_field_wide_hardaware.py"
+FINAL_ROOT = PROJECT_ROOT / "film"
+MIXED_SCRIPT = FINAL_ROOT / "code" / "train_field.py"
 WIDE_DATASET_DIR = PROJECT_ROOT / "test" / "FiLM_WideRange_HardAware_Hybrid" / "outputs" / "00_shared_dataset" / "hardaware_400theta"
 CKPT_PATH = FINAL_ROOT / "runs" / "mixed_hybrid_film_field_wide_hardaware_400theta" / "best_mixed_film_model.pt"
 OUT_DIR = FINAL_ROOT / "figures" / "theta_pred_film_vs_fem_pred_10cases"

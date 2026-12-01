@@ -22,11 +22,11 @@ import torch.nn as nn
 
 THIS_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = THIS_DIR.parent
-SOURCE_DIR = THIS_DIR / "source_original"
+SOURCE_DIR = THIS_DIR / "elasticity"
 if str(SOURCE_DIR) not in sys.path:
     sys.path.insert(0, str(SOURCE_DIR))
 
-import run_case0_linear_elastic_elliptic_void_inverse as core  # noqa: E402
+import inverse as core  # noqa: E402
 
 
 THETA_TRUE = np.array([0.05, 0.10, 0.35, 0.15, -30.0], dtype=float)
@@ -303,7 +303,7 @@ def run_method(args: argparse.Namespace, method_key: str, base_out: Path) -> dic
     core.set_seed(cfg_args.seed)
     config_payload = {
         "method": method_cfg["method"],
-        "source_core": str(SOURCE_DIR / "run_case0_linear_elastic_elliptic_void_inverse.py"),
+        "source_core": str(SOURCE_DIR / "inverse.py"),
         "args": vars(cfg_args),
         "problem": problem.__dict__,
         "theta_true": theta_to_dict(THETA_TRUE),
@@ -883,7 +883,7 @@ def generate_combined_outputs(base_out: Path, summaries: list[dict]) -> None:
         "Compare the original-code Default schedule against FiLM initialization under an aligned L-BFGS budget.",
         "",
         "## Code Source",
-        f"Core PDE/loss/FEM/network/evaluation functions are imported from `{SOURCE_DIR / 'run_case0_linear_elastic_elliptic_void_inverse.py'}`, copied from the original successful Zhang Case0 reproduction directory.",
+        f"Core PDE/loss/FEM/network/evaluation functions are imported from `{SOURCE_DIR / 'inverse.py'}`, copied from the original successful Zhang Case0 reproduction directory.",
         "",
         "## Measurement Protocol",
         "Original Zhang Case0 protocol is used: four outer boundaries, 10 measurement points per side, total 40 displacement measurement points.",
@@ -929,8 +929,8 @@ def write_static_docs() -> None:
 
 ## Copied Files
 
-- `scripts/source_original/run_case0_linear_elastic_elliptic_void_inverse.py`
-- `scripts/source_original/run_case0_lbfgs_refine_from_checkpoint.py`
+- `scripts/elasticity/inverse.py`
+- `scripts/elasticity/refine_checkpoint.py`
 
 ## Reused Without Mathematical Changes
 
@@ -944,7 +944,7 @@ The wrapper imports and reuses the original implementation for:
 
 ## New Wrapper
 
-`scripts/run_aligned_schedule_compare.py` is new for this aligned schedule comparison. It only controls:
+`scripts/compare_schedule.py` is new for this aligned schedule comparison. It only controls:
 
 - Initial theta for Default vs FiLM.
 - Stage budgets: pretrain, Adam inverse, and L-BFGS.
@@ -971,9 +971,9 @@ Both use the original four-side measurement protocol: 10 displacement points per
 ## Run
 
 ```powershell
-cd E:\\WYH_PhD\\FiLM_PINN\\project_code\\Case4_Defect_Identification\\Case0_Default_vs_FiLM_AlignedSchedule
+cd E:\\WYH_PhD\\FiLM_PINN\\project_code\\inverse\\schedule
 
-E:\\Anaconda3\\envs\\pytorch111\\python.exe -u scripts\\run_aligned_schedule_compare.py --run-name default_vs_film_aligned_schedule --methods default,film --device cuda --dtype float64
+E:\\Anaconda3\\envs\\pytorch111\\python.exe -u scripts\\compare_schedule.py --run-name default_vs_film_aligned_schedule --methods default,film --device cuda --dtype float64
 ```
 
 ## Outputs

@@ -21,16 +21,16 @@ import torch.nn as nn
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FINAL_ROOT = PROJECT_ROOT / "Case4_Defect_Final"
+FINAL_ROOT = PROJECT_ROOT / "film"
 DATASET_DIR = PROJECT_ROOT / "test" / "FiLM_WideRange_HardAware_Hybrid" / "outputs" / "00_shared_dataset" / "hardaware_400theta"
 RUN_DIR = FINAL_ROOT / "runs" / "mixed_hybrid_film_field_wide_hardaware_400theta"
 OLD_CORE_SCRIPT = (
     PROJECT_ROOT
-    / "Case4_Defect_Identification"
-    / "Case0_Default_vs_FiLM_AlignedSchedule"
+    / "inverse"
+    / "schedule"
     / "scripts"
-    / "source_original"
-    / "run_case0_linear_elastic_elliptic_void_inverse.py"
+    / "elasticity"
+    / "inverse.py"
 )
 
 THETA_COLUMNS = ["Xc1", "Xc2", "A", "B", "Gamma_deg"]

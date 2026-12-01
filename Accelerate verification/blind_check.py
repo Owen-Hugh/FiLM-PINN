@@ -11,9 +11,9 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--locked",action="store_true")
     args=parser.parse_args()
-    original=OLD.parent/"Case4_Defect_Identification/Case0_Default_vs_FiLM_AlignedSchedule/scripts/source_original"
+    original=OLD.parent/"inverse/schedule/scripts/elasticity"
     sys.path.insert(0,str(original))
-    import run_case0_linear_elastic_elliptic_void_inverse as fem
+    import inverse as fem
     xy,_=observe("case0")
     designs=qmc.LatinHypercube(5,seed=11062026).random(12)
     params=qmc.scale(designs,[-.17,-.17,.20,.075,-70],[.17,.17,.38,.195,70])

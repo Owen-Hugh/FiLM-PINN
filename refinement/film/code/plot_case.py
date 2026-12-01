@@ -16,8 +16,8 @@ import torch
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FINAL_ROOT = PROJECT_ROOT / "Case4_Defect_Final"
-SOURCE_SCRIPT = FINAL_ROOT / "code" / "generate_wide_mixed_theta_pred_film_vs_fem_pred_10cases.py"
+FINAL_ROOT = PROJECT_ROOT / "film"
+SOURCE_SCRIPT = FINAL_ROOT / "code" / "plot_geometry.py"
 OUT_DIR = FINAL_ROOT / "figures" / "theta_pred_film_vs_fem_pred_10cases"
 THETA_TRUE = np.array([0.05, 0.10, 0.35, 0.15, -30.0], dtype=float)
 THETA_COLUMNS = ["Xc1", "Xc2", "A", "B", "Gamma_deg"]

@@ -179,7 +179,7 @@ def worker(name):
 
 def baseline():
     # Re-score the completed PINN with the identical measurement/domain rules.
-    source=ROOT/'pure_inverse_timing_20261130/full'
+    source=ROOT/'acceleration/full'
     old=json.loads((source/'metrics.json').read_text())
     sys.path.insert(0,str(ROOT.parent))
     from src.pure_inverse_core import MixedElasticityNet

@@ -76,8 +76,8 @@ def figure_field(grid,case,out):
 
 
 def main():
-    sys.path.insert(0,str(OLD.parent/"Case4_Defect_Identification/Case0_Default_vs_FiLM_AlignedSchedule/scripts"))
-    from run_aligned_schedule_compare import canonical_geometry_errors
+    sys.path.insert(0,str(OLD.parent/"inverse/schedule/scripts"))
+    from compare_schedule import canonical_geometry_errors
     base=json.loads((BASE/"final_metrics.json").read_text())
     assert abs(geometry_error(np.array([base[k] for k in COLS]),np.array(CASE0))-base["geometry_error_norm"])<1.e-12
     grid=Grid()

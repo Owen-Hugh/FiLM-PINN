@@ -7,7 +7,7 @@ from scipy import sparse
 from scipy.sparse.linalg import spsolve
 
 ROOT = Path(__file__).resolve().parent
-OLD = ROOT.parent / "legacy" / "Case4_Defect_Final"
+OLD = ROOT.parent / "refinement" / "film"
 DATA = OLD / "data" / "wide_hardaware_400theta_dataset_used_by_film"
 BASE = OLD / "data" / "classic_default_baseline_from_aligned_schedule"
 
@@ -15,7 +15,7 @@ BASE = OLD / "data" / "classic_default_baseline_from_aligned_schedule"
 class FieldPrior:
     def __init__(self):
         sys.path.insert(0, str(OLD / "code"))
-        import train_mixed_hybrid_film_field_wide_hardaware as original
+        import train_field as original
         ck = torch.load(OLD / "runs/mixed_hybrid_film_field_wide_hardaware_400theta/best_mixed_film_model.pt", map_location="cpu")
         cfg = ck["config"]
         args = cfg["args"]

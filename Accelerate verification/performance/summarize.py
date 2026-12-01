@@ -46,7 +46,7 @@ def main():
             times=[r['seconds'] for r in table if r['method']==method]
             micro_stats[method+'_range_s']=[min(times),max(times)]
             micro_stats[method+'_repeats']=len(times)
-    old=ROOT.parent/'legacy/Case4_Defect_Final/data/classic_default_baseline_from_aligned_schedule/final_metrics.json'
+    old=ROOT.parent/'refinement/film/data/classic_default_baseline_from_aligned_schedule/final_metrics.json'
     newer=ROOT.parent/'runs/inverse/refinement/pure_pinn/case0/default/metrics.json'
     newer_film=ROOT.parent/'runs/inverse/refinement/pure_strong/case0/film/metrics.json'
     histories={name:dict(path=str(p),metrics=json.loads(p.read_text())) for name,p in [('old_default',old),('new_pure_default',newer),('new_pure_film',newer_film)]}

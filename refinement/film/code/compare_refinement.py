@@ -20,11 +20,11 @@ import torch
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FINAL_ROOT = PROJECT_ROOT / "Case4_Defect_Final"
-FREE_SCRIPT = FINAL_ROOT / "code" / "run_integrated_film_free_refinement.py"
-WIDE_MIXED_SCRIPT = FINAL_ROOT / "code" / "train_mixed_hybrid_film_field_wide_hardaware.py"
+FINAL_ROOT = PROJECT_ROOT / "film"
+FREE_SCRIPT = FINAL_ROOT / "code" / "free_refinement.py"
+WIDE_MIXED_SCRIPT = FINAL_ROOT / "code" / "train_field.py"
 WIDE_MIXED_CKPT = FINAL_ROOT / "runs" / "mixed_hybrid_film_field_wide_hardaware_400theta" / "best_mixed_film_model.pt"
-OLD_ALIGNED_ROOT = PROJECT_ROOT / "Case4_Defect_Identification" / "Case0_Default_vs_FiLM_AlignedSchedule"
+OLD_ALIGNED_ROOT = PROJECT_ROOT / "inverse" / "schedule"
 OLD_DEFAULT_DIR = OLD_ALIGNED_ROOT / "results" / "default_vs_film_aligned_schedule" / "default_pretrain20k_adam100k_lbfgs20k"
 OLD_FIG_DIR = OLD_ALIGNED_ROOT / "figures"
 RUN_ROOT = FINAL_ROOT / "runs" / "case0_leftfixed_final" / "final_film_theta_field_refinement"

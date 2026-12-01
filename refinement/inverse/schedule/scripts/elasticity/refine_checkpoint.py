@@ -11,7 +11,7 @@ import pandas as pd
 import torch
 from torch import nn
 
-from run_case0_linear_elastic_elliptic_void_inverse import (
+from inverse import (
     ProblemConfig,
     RUNS_DIR,
     MixedElasticityNet,

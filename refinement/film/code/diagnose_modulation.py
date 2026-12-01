@@ -14,19 +14,19 @@ import torch.nn as nn
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FINAL_ROOT = PROJECT_ROOT / "Case4_Defect_Final"
+FINAL_ROOT = PROJECT_ROOT / "film"
 RUN_ROOT = FINAL_ROOT / "runs" / "case0_leftfixed_final" / "final_film_theta_field_refinement"
 DIAG_DIR = FINAL_ROOT / "runs" / "case0_leftfixed_final" / "fixed_modulation_failure_diagnosis"
 REPORT_PATH = FINAL_ROOT / "reports" / "fixed_modulation_failure_diagnosis.md"
 OLD_CORE_SCRIPT = (
     PROJECT_ROOT
-    / "Case4_Defect_Identification"
-    / "Case0_Default_vs_FiLM_AlignedSchedule"
+    / "inverse"
+    / "schedule"
     / "scripts"
-    / "source_original"
-    / "run_case0_linear_elastic_elliptic_void_inverse.py"
+    / "elasticity"
+    / "inverse.py"
 )
-MIXED_SCRIPT = FINAL_ROOT / "code" / "train_mixed_hybrid_film_field_wide_hardaware.py"
+MIXED_SCRIPT = FINAL_ROOT / "code" / "train_field.py"
 CKPT_PATH = FINAL_ROOT / "runs" / "mixed_hybrid_film_field_wide_hardaware_400theta" / "best_mixed_film_model.pt"
 
 
@@ -471,7 +471,7 @@ def write_report(
         "",
         "## Scope",
         "",
-        "- Directory: `Case4_Defect_Final`.",
+        "- Directory: `film`.",
         "- Existing run inspected: `runs/case0_leftfixed_final/final_film_theta_field_refinement`.",
         "- No large retraining was performed.",
         "- Short diagnostics performed: theta-only 1000 Adam steps from Stage A; network-only 1000 Adam steps at theta_init and theta_true; Stage A theta interpolation loss scan.",

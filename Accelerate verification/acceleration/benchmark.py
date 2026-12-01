@@ -21,7 +21,7 @@ sys.dont_write_bytecode=True
 HERE=Path(__file__).resolve().parent
 CASE4=HERE.parent
 CODE=CASE4.parent
-OLD=CODE/'legacy/Case4_Defect_Final/data/classic_default_baseline_from_aligned_schedule'
+OLD=CODE/'refinement/film/data/classic_default_baseline_from_aligned_schedule'
 sys.path.insert(0,str(CODE))
 import numpy as np
 import torch

@@ -12,7 +12,7 @@ for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
 sys.dont_write_bytecode=True
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
-sys.path.insert(0,str(ROOT/'pure_inverse_timing_20261130'))
+sys.path.insert(0,str(ROOT/'acceleration'))
 import benchmark as bench
 import numpy as np
 import torch

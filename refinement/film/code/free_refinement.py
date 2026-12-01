@@ -20,8 +20,8 @@ import torch.nn as nn
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FINAL_ROOT = PROJECT_ROOT / "Case4_Defect_Final"
-BASE_SCRIPT = FINAL_ROOT / "code" / "run_integrated_film_fulltrunk_refinement.py"
+FINAL_ROOT = PROJECT_ROOT / "film"
+BASE_SCRIPT = FINAL_ROOT / "code" / "full_refinement.py"
 RUN_ROOT = FINAL_ROOT / "runs" / "case0_leftfixed_final" / "integrated_film_free_refinement"
 REPORT_PATH = FINAL_ROOT / "reports" / "integrated_film_free_refinement_report.md"
 

@@ -21,16 +21,16 @@ import torch.nn as nn
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-FINAL_ROOT = PROJECT_ROOT / "Case4_Defect_Final"
+FINAL_ROOT = PROJECT_ROOT / "film"
 OLD_CORE_SCRIPT = (
     PROJECT_ROOT
-    / "Case4_Defect_Identification"
-    / "Case0_Default_vs_FiLM_AlignedSchedule"
+    / "inverse"
+    / "schedule"
     / "scripts"
-    / "source_original"
-    / "run_case0_linear_elastic_elliptic_void_inverse.py"
+    / "elasticity"
+    / "inverse.py"
 )
-MIXED_FILM_SCRIPT = FINAL_ROOT / "code" / "train_mixed_hybrid_film_field_wide_hardaware.py"
+MIXED_FILM_SCRIPT = FINAL_ROOT / "code" / "train_field.py"
 MIXED_FILM_CKPT = FINAL_ROOT / "runs" / "mixed_hybrid_film_field_wide_hardaware_400theta" / "best_mixed_film_model.pt"
 CASE0_INVERSE_SUMMARY = (
     PROJECT_ROOT

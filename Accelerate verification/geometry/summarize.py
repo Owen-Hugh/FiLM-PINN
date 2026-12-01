@@ -60,7 +60,7 @@ def main():
             first=next((r for r in nonpre if float(r['boundary_l2'])<=limit),None)
             thresholds[str(limit)]=int(first['total_step']) if first else None
         rows[mode]['first_recorded_boundary_threshold_steps']=thresholds
-    previous=json.loads((ROOT/'pure_inverse_timing_20261130/full/metrics.json').read_text())
+    previous=json.loads((ROOT/'acceleration/full/metrics.json').read_text())
     summary=dict(runs=rows,previous_unmatched_baseline=previous,same_initial_network=True,
                  same_reference_and_observations=True,source_hashes_verified=True,
                  caveats=['Concurrent single-GPU timings, one seed, one run each.',

@@ -28,7 +28,7 @@ def main():
     for row in rows:
         theta=np.array(row['theta'])
         if row['variant']=='pure_PINN':
-            with np.load(ROOT/'pure_inverse_timing_20261130/full/fields.npz') as z:
+            with np.load(ROOT/'acceleration/full/fields.npz') as z:
                 np.testing.assert_allclose(z['xy'],coords)
                 probe=z['prediction']
         else:
