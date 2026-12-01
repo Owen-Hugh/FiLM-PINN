@@ -23,7 +23,7 @@ def main():
         if complete.exists():
             print("Completed: "+method, flush=True)
             continue
-        command = [sys.executable, "-B", "-u", "run_pure_inverse.py", "--method", method, "--tag", source_tag]
+        command = [sys.executable, "-B", "-u", "pure_inverse.py", "--method", method, "--tag", source_tag]
         if method == "film":
             command += ["--film-refinement", args.film_refinement]
         if args.smoke:
