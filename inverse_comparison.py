@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--tag", default="pure_pinn")
+    parser.add_argument("--tag", default="pure_strong")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--default-tag")
-    parser.add_argument("--film-refinement", choices=["original", "variational", "strong"], default="original")
+    parser.add_argument("--film-refinement", choices=["original", "variational", "strong"], default="strong")
     args = parser.parse_args()
     folder = ROOT/"runs/inverse/refinement"/args.tag
     folder.mkdir(parents=True, exist_ok=True)

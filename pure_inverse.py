@@ -289,8 +289,8 @@ def train(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--method", choices=["default", "film"], required=True)
-    parser.add_argument("--tag", default="pure_pinn")
+    parser.add_argument("--tag", default="pure_strong")
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--smoke", action="store_true")
-    parser.add_argument("--film-refinement", choices=["original", "variational", "strong"], default="original")
+    parser.add_argument("--film-refinement", choices=["original", "variational", "strong"], default="strong")
     train(parser.parse_args())
